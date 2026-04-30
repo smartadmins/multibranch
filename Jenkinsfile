@@ -47,9 +47,16 @@ pipeline {
                 docker push ${IMAGE_NAME}:${IMAGE_TAG}
                 docker push ${IMAGE_NAME}:${IMAGE_TAG}
                 """
+	    }
+        }
+	stage('Deploy application') {
+            steps {
+                sh """
+                echo "deploying application . . . " 
+                """
             }
         }
-    }
+   }
  
     post {
         always {
