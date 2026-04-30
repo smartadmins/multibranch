@@ -49,8 +49,14 @@ pipeline {
                 """
             }
         }
-    }
- 
+	stage('Deploy application in main branch') {
+            steps {
+                sh """
+                echo "deploying application . . . " 
+                """
+ 	   }
+       }
+}
     post {
         always {
             sh 'docker logout || true'
