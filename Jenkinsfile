@@ -47,8 +47,16 @@ pipeline {
                 docker push ${IMAGE_NAME}:${IMAGE_TAG}
                 docker push ${IMAGE_NAME}:${IMAGE_TAG}
                 """
+	    }
+        }
+	stage('Deploy application') {
+            steps {
+                sh """
+                echo "deploying application . . . " 
+                """
             }
         }
+<<<<<<< HEAD
 	stage('Deploy application in main branch') {
             steps {
                 sh """
@@ -57,6 +65,10 @@ pipeline {
  	   }
        }
 }
+=======
+   }
+ 
+>>>>>>> 3817dc55b566553bf71a90a3e19629ab95159d10
     post {
         always {
             sh 'docker logout || true'
